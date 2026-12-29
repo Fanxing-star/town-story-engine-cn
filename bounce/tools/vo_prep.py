@@ -27,10 +27,14 @@ BOUNCE = os.path.dirname(HERE)
 ROOT = os.path.dirname(BOUNCE)
 sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
 sys.path.insert(0, os.path.join(BOUNCE, "core"))
-import narrate as N  # noqa: E402
 import zh_text  # noqa: E402
 
-SR = N.SR
+SR = 24000
+
+
+def _narrate():
+    import narrate as N  # noqa: PLC0415
+    return N
 
 
 def remap_time(t, cuts, speed=1.0):
@@ -53,6 +57,7 @@ def tidy_with_cuts(a, sr, max_pause=0.22):
     """
     if len(a) == 0:
         return a, []
+    N = _narrate()
     hop = int(sr * 0.01)
     db = N.envelope_db(a, sr)
     loud = db > np.percentile(db, 95) - 38
@@ -98,6 +103,7 @@ def detect_speech_intervals(a, sr, min_len=0.08, merge_gap=0.14):
     """Simple RMS-envelope VAD returning [(start_s, end_s), ...] speech regions."""
     if len(a) == 0:
         return []
+    N = _narrate()
     hop = int(sr * 0.01)
     db = N.envelope_db(a, sr)
     loud = np.append(db > np.percentile(db, 95) - 34, False)
@@ -233,6 +239,7 @@ def main():
         )
     else:
         toks = script_text.split()
+        N = _narrate()
         align = N.aligner()
         raw_t = align(a_final, toks)
         T = N.fill(raw_t, toks, dur)

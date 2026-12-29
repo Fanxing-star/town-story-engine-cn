@@ -218,15 +218,17 @@ def _render(a, extra):
 
 
 def cmd_demo(a):
-    """The test video: copies examples/demo into bounce/clips/demo, then voice, check and a quick render."""
+    """The test video: copies examples/demo_cn (or examples/demo with --en) into bounce/clips/demo, then voice, check and render."""
     import shutil
-    d = clip_dir("demo")
+    demo_name = "demo" if getattr(a, "en", False) else "demo_cn"
+    d = clip_dir(demo_name)
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
     for f in ("script.txt", "plan.json"):
-        shutil.copy(os.path.join(ROOT, "examples", "demo", f), os.path.join(d, f))
+        shutil.copy(os.path.join(ROOT, "examples", demo_name, f), os.path.join(d, f))
     if not os.path.exists(os.path.join(d, "story.py")):
-        open(os.path.join(d, "story.py"), "w").write(STUB)
-    a.name, a.target, a.redo = "demo", 15.0, False
+        with open(os.path.join(d, "story.py"), "w", encoding="utf-8") as sf:
+            sf.write(STUB)
+    a.name, a.target, a.redo = demo_name, 15.0, False
     print("1/3 making the voice...")
     cmd_voice(a)
     print("2/3 checking the staging...")
@@ -268,6 +270,7 @@ def main():
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
+    ap.add_argument("--en", action="store_true", help="demo: use the original English examples/demo")
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()

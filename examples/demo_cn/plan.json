@@ -1,0 +1,56 @@
+{
+  "cast": {
+    "xiaoming": "red",
+    "xiaomei": "mia"
+  },
+  "beats": [
+    {
+      "text": "在这个小镇，谁喊你的名字，你就会立刻摔倒。",
+      "set": "school_front",
+      "place": {
+        "xiaoming": [-9, 0.5, -90],
+        "xiaomei": [7, -1.5, 90]
+      },
+      "do": [
+        {"who": "xiaoming", "do": "run", "to": [0, 0.5], "at": 0},
+        {"who": "xiaomei", "do": "wave", "at": 0.4},
+        {"who": "xiaoming", "do": "face", "face": "shock", "at": 1.1},
+        {"who": "xiaoming", "do": "fall", "face": "dizzy", "at": 1.5}
+      ],
+      "life": [2, 1]
+    },
+    {
+      "text": "小明最讨厌自己的名字，可同桌小美天天喊个不停。小明！小明！",
+      "set": "school_hall",
+      "place": {
+        "xiaoming": [-3, 0.5, 60],
+        "xiaomei": [3, 0.5, -60]
+      },
+      "do": [
+        {"who": "xiaomei", "do": "face", "face": "joy", "at": 0},
+        {"who": "xiaomei", "do": "point", "xy": [-3, 0.5], "at": 0.4},
+        {"who": "xiaoming", "do": "face", "face": "angry", "at": 0.6},
+        {"who": "xiaoming", "do": "fall", "face": "pain", "at": 2.0}
+      ],
+      "signs": [
+        {"text": "禁止喊名", "pos": [0, -2.5, 6.6], "show": 0, "color": "#ef4444"}
+      ],
+      "sfx": [["boing", 2.0, 0.6]],
+      "life": [2, 0]
+    },
+    {
+      "text": "于是他把名字改成了谁也念不出来的字。",
+      "set": "school_front",
+      "place": {
+        "xiaoming": [-2.5, 0.5, 15],
+        "xiaomei": [3.5, 0.5, -15]
+      },
+      "do": [
+        {"who": "xiaoming", "do": "face", "face": "smug", "at": 0.2},
+        {"who": "xiaomei", "do": "face", "face": "sus", "at": 0.9},
+        {"who": "xiaomei", "do": "look", "turn": 20, "at": 1.2}
+      ],
+      "life": [2, 1]
+    }
+  ]
+}
