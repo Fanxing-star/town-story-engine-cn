@@ -86,20 +86,27 @@ def _words(text):
     return [w for w in re.findall(r"[a-z][a-z'\-]*", text.lower())]
 
 
+def _has_keyword(word, en_words, raw_text_lower):
+    if any("\u4e00" <= ch <= "\u9fff" for ch in word):
+        return word in raw_text_lower
+    return word in en_words
+
+
 def check_beat(b):
     """-> (missing [(word, need)], waived [(word, why)], warnings [str])"""
     ev = _evidence(b)
+    raw_text_lower = b["text"].lower()
     words = set(_words(b["text"]))
     waive = {k.lower(): v for k, v in (b.get("not_shown") or {}).items()}
     missing, waived, warn = [], [], []
     for e in VOCAB:
-        hit = next((w for w in e["words"] if w in words), None)
+        hit = next((w for w in e["words"] if _has_keyword(w.lower(), words, raw_text_lower)), None)
         if hit is None:
             continue
         ok = any(all(part in ev for part in need.split("+")) for need in e["need"])
         if ok:
             continue
-        key = next((w for w in e["words"] if w in waive), None)
+        key = next((w for w in e["words"] if w.lower() in waive), None)
         if key:
             waived.append((hit, waive[key]))
         else:

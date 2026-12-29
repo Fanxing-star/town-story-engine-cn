@@ -4,7 +4,9 @@
   {
    "words": [
     "controller",
-    "controllers"
+    "controllers",
+    "手柄",
+    "游戏手柄"
    ],
    "need": [
     "held:controller"
@@ -15,7 +17,10 @@
     "phone",
     "phones",
     "selfie",
-    "selfies"
+    "selfies",
+    "手机",
+    "自拍",
+    "前置镜头"
    ],
    "need": [
     "held:phone"
@@ -23,7 +28,9 @@
   },
   {
    "words": [
-    "camera"
+    "camera",
+    "相机",
+    "拍照"
    ],
    "need": [
     "held:camera"
@@ -31,7 +38,8 @@
   },
   {
    "words": [
-    "pizza"
+    "pizza",
+    "披萨"
    ],
    "need": [
     "held:pizza",
@@ -47,7 +55,8 @@
   {
    "words": [
     "skateboard",
-    "skateboards"
+    "skateboards",
+    "滑板"
    ],
    "need": [
     "held:skateboard",
@@ -58,7 +67,10 @@
    "words": [
     "soda",
     "sodas",
-    "drink"
+    "drink",
+    "饮料",
+    "汽水",
+    "可乐"
    ],
    "need": [
     "held:soda",
@@ -68,7 +80,9 @@
   {
    "words": [
     "homework",
-    "notebook"
+    "notebook",
+    "作业",
+    "笔记本"
    ],
    "need": [
     "prop:homework",
@@ -77,7 +91,9 @@
   },
   {
    "words": [
-    "knife"
+    "knife",
+    "小刀",
+    "餐刀"
    ],
    "need": [
     "held:knife",
@@ -87,7 +103,9 @@
   {
    "words": [
     "coffee",
-    "mug"
+    "mug",
+    "咖啡",
+    "马克杯"
    ],
    "need": [
     "held:mug",
@@ -96,7 +114,8 @@
   },
   {
    "words": [
-    "lamp"
+    "lamp",
+    "台灯"
    ],
    "need": [
     "prop:lamp"
@@ -105,7 +124,9 @@
   {
    "words": [
     "mud",
-    "muddy"
+    "muddy",
+    "泥巴",
+    "泥潭"
    ],
    "need": [
     "prop:mud"
@@ -114,7 +135,9 @@
   {
    "words": [
     "cookie",
-    "cookies"
+    "cookies",
+    "饼干",
+    "曲奇"
    ],
    "need": [
     "prop:cookie jar",
@@ -125,7 +148,9 @@
   {
    "words": [
     "plate",
-    "plates"
+    "plates",
+    "盘子",
+    "餐盘"
    ],
    "need": [
     "prop:plates",
@@ -134,7 +159,8 @@
   },
   {
    "words": [
-    "remote"
+    "remote",
+    "遥控器"
    ],
    "need": [
     "prop:remote",
@@ -144,7 +170,9 @@
   {
    "words": [
     "bike",
-    "bicycle"
+    "bicycle",
+    "自行车",
+    "单车"
    ],
    "need": [
     "prop:bike",
@@ -154,7 +182,8 @@
   {
    "words": [
     "toothbrush",
-    "teeth"
+    "teeth",
+    "牙刷"
    ],
    "need": [
     "held:toothbrush"
@@ -163,7 +192,9 @@
   {
    "words": [
     "ticket",
-    "tickets"
+    "tickets",
+    "门票",
+    "车票"
    ],
    "need": [
     "held:ticket",
@@ -173,7 +204,9 @@
   {
    "words": [
     "tray",
-    "trays"
+    "trays",
+    "托盘",
+    "餐盘"
    ],
    "need": [
     "prop:tray",
@@ -183,7 +216,9 @@
   },
   {
    "words": [
-    "lunch"
+    "lunch",
+    "午饭",
+    "午餐"
    ],
    "need": [
     "set:cafeteria",
@@ -194,7 +229,9 @@
   },
   {
    "words": [
-    "door"
+    "door",
+    "大门",
+    "房门"
    ],
    "need": [
     "prop:door",
@@ -208,7 +245,9 @@
   },
   {
    "words": [
-    "nest"
+    "nest",
+    "鸟窝",
+    "巢"
    ],
    "need": [
     "prop:nest"
@@ -216,7 +255,8 @@
   },
   {
    "words": [
-    "ham"
+    "ham",
+    "火腿"
    ],
    "need": [
     "set:dining_room"
@@ -226,7 +266,8 @@
    "words": [
     "turkey",
     "turkeys",
-    "gobble"
+    "gobble",
+    "火鸡"
    ],
    "need": [
     "creature:turkey",
@@ -236,7 +277,8 @@
   {
    "words": [
     "pigeon",
-    "pigeons"
+    "pigeons",
+    "鸽子"
    ],
    "need": [
     "creature:pigeon"
@@ -244,7 +286,10 @@
   },
   {
    "words": [
-    "bus"
+    "bus",
+    "公交车",
+    "校车",
+    "大巴"
    ],
    "need": [
     "bus",
@@ -253,7 +298,9 @@
   },
   {
    "words": [
-    "desk"
+    "desk",
+    "书桌",
+    "课桌"
    ],
    "need": [
     "set:bedroom",
@@ -262,7 +309,9 @@
   },
   {
    "words": [
-    "bed"
+    "bed",
+    "大床",
+    "床上"
    ],
    "need": [
     "set:bedroom"
@@ -270,7 +319,9 @@
   },
   {
    "words": [
-    "mirror"
+    "mirror",
+    "镜子",
+    "倒影"
    ],
    "need": [
     "set:bedroom",
@@ -281,7 +332,9 @@
    "words": [
     "night-lights",
     "night-light",
-    "nightlight"
+    "nightlight",
+    "夜灯",
+    "小夜灯"
    ],
    "need": [
     "prop:night-lights"
@@ -290,7 +343,8 @@
   {
    "words": [
     "swing",
-    "swings"
+    "swings",
+    "秋千"
    ],
    "need": [
     "prop:swing",
@@ -299,7 +353,8 @@
   },
   {
    "words": [
-    "bleachers"
+    "bleachers",
+    "看台"
    ],
    "need": [
     "prop:bleachers"
@@ -309,7 +364,9 @@
    "words": [
     "stairs",
     "steps",
-    "staircase"
+    "staircase",
+    "楼梯",
+    "台阶"
    ],
    "need": [
     "prop:stairs"
@@ -317,7 +374,9 @@
   },
   {
    "words": [
-    "table"
+    "table",
+    "桌子",
+    "餐桌"
    ],
    "need": [
     "set:dining_room",
@@ -328,7 +387,10 @@
   {
    "words": [
     "bathroom",
-    "toilet"
+    "toilet",
+    "洗手间",
+    "卫生间",
+    "厕所"
    ],
    "need": [
     "set:bathroom"
@@ -336,7 +398,8 @@
   },
   {
    "words": [
-    "kitchen"
+    "kitchen",
+    "厨房"
    ],
    "need": [
     "set:dining_room",
@@ -346,7 +409,8 @@
   {
    "words": [
     "classroom",
-    "class"
+    "class",
+    "教室"
    ],
    "need": [
     "set:classroom",
@@ -356,7 +420,9 @@
   {
    "words": [
     "lawn",
-    "yard"
+    "yard",
+    "草坪",
+    "院子"
    ],
    "need": [
     "set:driveway"
@@ -364,7 +430,9 @@
   },
   {
    "words": [
-    "cafeteria"
+    "cafeteria",
+    "食堂",
+    "餐厅"
    ],
    "need": [
     "set:cafeteria"
@@ -374,7 +442,9 @@
    "words": [
     "hallway",
     "hall",
-    "halls"
+    "halls",
+    "走廊",
+    "过道"
    ],
    "need": [
     "set:school_hall",
@@ -386,7 +456,9 @@
   {
    "words": [
     "bedroom",
-    "room"
+    "room",
+    "卧室",
+    "房间"
    ],
    "need": [
     "set:bedroom"
@@ -396,7 +468,9 @@
    "words": [
     "park",
     "playground",
-    "recess"
+    "recess",
+    "公园",
+    "操场"
    ],
    "need": [
     "set:park",
@@ -407,7 +481,10 @@
    "words": [
     "sidewalk",
     "street",
-    "road"
+    "road",
+    "街道",
+    "马路",
+    "人行道"
    ],
    "need": [
     "set:school_front",
@@ -418,7 +495,10 @@
    "words": [
     "driveway",
     "house",
-    "home"
+    "home",
+    "回家",
+    "家里",
+    "房子"
    ],
    "need": [
     "set:driveway",
@@ -428,7 +508,8 @@
   },
   {
    "words": [
-    "bench"
+    "bench",
+    "长椅"
    ],
    "need": [
     "set:park",
@@ -438,7 +519,8 @@
   },
   {
    "words": [
-    "slide"
+    "slide",
+    "滑梯"
    ],
    "need": [
     "prop:slide",
@@ -451,7 +533,10 @@
     "sat",
     "sitting",
     "seat",
-    "seated"
+    "seated",
+    "坐下",
+    "坐在",
+    "坐着"
    ],
    "need": [
     "verb:sit"
@@ -462,7 +547,10 @@
     "sleep",
     "slept",
     "sleeping",
-    "asleep"
+    "asleep",
+    "睡觉",
+    "睡着",
+    "入睡"
    ],
    "need": [
     "verb:sleep",
@@ -474,7 +562,9 @@
    "words": [
     "eat",
     "ate",
-    "eating"
+    "eating",
+    "吃掉",
+    "吃着"
    ],
    "need": [
     "verb:eat"
@@ -484,7 +574,9 @@
    "words": [
     "ride",
     "rode",
-    "riding"
+    "riding",
+    "骑车",
+    "骑着"
    ],
    "need": [
     "verb:ride"
@@ -494,7 +586,8 @@
    "words": [
     "brush",
     "brushed",
-    "brushing"
+    "brushing",
+    "刷牙"
    ],
    "need": [
     "verb:loop+held:toothbrush"
@@ -504,7 +597,9 @@
    "words": [
     "hug",
     "hugged",
-    "hugging"
+    "hugging",
+    "拥抱",
+    "抱住"
    ],
    "need": [
     "verb:hug"
@@ -514,7 +609,9 @@
    "words": [
     "carry",
     "carried",
-    "carrying"
+    "carrying",
+    "拿着",
+    "拎着"
    ],
    "need": [
     "verb:carry",
@@ -526,7 +623,9 @@
     "gave",
     "give",
     "handed",
-    "hands"
+    "hands",
+    "递给",
+    "交给"
    ],
    "need": [
     "verb:give"
@@ -539,7 +638,10 @@
     "falls",
     "falling",
     "faceplant",
-    "faceplanted"
+    "faceplanted",
+    "摔倒",
+    "跌倒",
+    "摔下"
    ],
    "need": [
     "verb:fall",
@@ -552,7 +654,9 @@
    "words": [
     "jump",
     "jumped",
-    "jumps"
+    "jumps",
+    "跳起",
+    "跳起来"
    ],
    "need": [
     "verb:jump",
@@ -563,7 +667,9 @@
    "words": [
     "sink",
     "sank",
-    "sinks"
+    "sinks",
+    "下沉",
+    "陷进"
    ],
    "need": [
     "verb:sink"
@@ -582,7 +688,9 @@
   {
    "words": [
     "wave",
-    "waved"
+    "waved",
+    "挥手",
+    "招手"
    ],
    "need": [
     "verb:wave"
@@ -591,7 +699,9 @@
   {
    "words": [
     "point",
-    "pointed"
+    "pointed",
+    "指着",
+    "指向"
    ],
    "need": [
     "verb:point"
@@ -601,7 +711,9 @@
    "words": [
     "walk",
     "walked",
-    "walking"
+    "walking",
+    "走路",
+    "走过去"
    ],
    "need": [
     "verb:walk",
@@ -614,7 +726,10 @@
     "ran",
     "running",
     "sprint",
-    "sprinted"
+    "sprinted",
+    "奔跑",
+    "快跑",
+    "冲过去"
    ],
    "need": [
     "verb:run"
@@ -625,7 +740,10 @@
     "cry",
     "cried",
     "crying",
-    "tears"
+    "tears",
+    "哭了",
+    "流泪",
+    "大哭"
    ],
    "need": [
     "face:cry",
@@ -637,7 +755,9 @@
    "words": [
     "laugh",
     "laughed",
-    "laughing"
+    "laughing",
+    "大笑",
+    "笑了"
    ],
    "need": [
     "face:joy",
@@ -648,7 +768,9 @@
   {
    "words": [
     "gasp",
-    "gasped"
+    "gasped",
+    "惊呼",
+    "倒吸"
    ],
    "need": [
     "verb:shock",
@@ -659,7 +781,9 @@
    "words": [
     "followers",
     "crowd",
-    "parade"
+    "parade",
+    "人群",
+    "围观"
    ],
    "need": [
     "crowd"
@@ -669,7 +793,8 @@
    "words": [
     "spots",
     "spot",
-    "spotted"
+    "spotted",
+    "斑点"
    ],
    "need": [
     "bug:spots"
@@ -678,7 +803,8 @@
   {
    "words": [
     "antennae",
-    "antenna"
+    "antenna",
+    "触角"
    ],
    "need": [
     "bug:antennae",
@@ -688,7 +814,8 @@
   {
    "words": [
     "wings",
-    "wing"
+    "wing",
+    "翅膀"
    ],
    "need": [
     "bug:wings",
@@ -699,7 +826,8 @@
   {
    "words": [
     "beetle",
-    "beetles"
+    "beetles",
+    "甲虫"
    ],
    "need": [
     "creature:beetle"
@@ -708,7 +836,8 @@
   {
    "words": [
     "ladybug",
-    "ladybugs"
+    "ladybugs",
+    "瓢虫"
    ],
    "need": [
     "creature:ladybug"
@@ -717,7 +846,8 @@
   {
    "words": [
     "firefly",
-    "fireflies"
+    "fireflies",
+    "萤火虫"
    ],
    "need": [
     "creature:firefly"
@@ -728,7 +858,9 @@
     "bug",
     "bugs",
     "cooties",
-    "cootie"
+    "cootie",
+    "虫子",
+    "小虫"
    ],
    "need": [
     "bug:spots",
@@ -738,7 +870,8 @@
   },
   {
    "words": [
-    "queen"
+    "queen",
+    "女王"
    ],
    "need": [
     "creature:queen"
@@ -747,7 +880,9 @@
   {
    "words": [
     "marker",
-    "markers"
+    "markers",
+    "马克笔",
+    "水彩笔"
    ],
    "need": [
     "held:marker",
@@ -759,7 +894,9 @@
     "draw",
     "drew",
     "drawing",
-    "circle"
+    "circle",
+    "画画",
+    "画圈"
    ],
    "need": [
     "verb:draw"
@@ -770,7 +907,8 @@
     "high-five",
     "high-fived",
     "high-fives",
-    "fives"
+    "fives",
+    "击掌"
    ],
    "need": [
     "verb:high_five"
@@ -782,7 +920,9 @@
     "flew",
     "fly",
     "hover",
-    "landed"
+    "landed",
+    "飞起来",
+    "悬空"
    ],
    "need": [
     "verb:fly",
@@ -793,7 +933,8 @@
   {
    "words": [
     "sandbox",
-    "sand"
+    "sand",
+    "沙坑"
    ],
    "need": [
     "prop:sandbox",
@@ -804,7 +945,10 @@
    "words": [
     "doctor",
     "hospital",
-    "clinic"
+    "clinic",
+    "医生",
+    "医院",
+    "诊所"
    ],
    "need": [
     "set:doctor_office",
@@ -816,7 +960,8 @@
     "weddings",
     "wedding",
     "bride",
-    "groom"
+    "groom",
+    "婚礼"
    ],
    "need": [
     "prop:wedding_arch"
@@ -825,7 +970,9 @@
   {
    "words": [
     "noodles",
-    "noodle"
+    "noodle",
+    "面条",
+    "泳池棒"
    ],
    "need": [
     "held:pool_noodle",
@@ -835,7 +982,8 @@
   {
    "words": [
     "mitts",
-    "mitt"
+    "mitt",
+    "手套"
    ],
    "need": [
     "held:oven_mitt",
@@ -845,7 +993,8 @@
   {
    "words": [
     "tv",
-    "television"
+    "television",
+    "电视"
    ],
    "need": [
     "prop:console",
@@ -856,7 +1005,9 @@
    "words": [
     "announcements",
     "microphone",
-    "mic"
+    "mic",
+    "麦克风",
+    "广播"
    ],
    "need": [
     "prop:microphone"
@@ -865,7 +1016,8 @@
   {
    "words": [
     "soccer",
-    "ball"
+    "ball",
+    "足球"
    ],
    "need": [
     "prop:soccer_ball"
@@ -874,7 +1026,9 @@
   {
    "words": [
     "breakfast",
-    "cereal"
+    "cereal",
+    "早餐",
+    "早饭"
    ],
    "need": [
     "prop:cereal_bowl",
@@ -885,7 +1039,9 @@
    "words": [
     "photo",
     "photos",
-    "picture"
+    "picture",
+    "照片",
+    "合影"
    ],
    "need": [
     "verb:photo",
@@ -897,7 +1053,8 @@
    "words": [
     "dog",
     "dogs",
-    "puppy"
+    "puppy",
+    "小狗"
    ],
    "need": [
     "creature:dog"
@@ -906,7 +1063,8 @@
   {
    "words": [
     "maze",
-    "mazes"
+    "mazes",
+    "迷宫"
    ],
    "need": [
     "set:maze_gate",
@@ -919,7 +1077,9 @@
   {
    "words": [
     "gate",
-    "gates"
+    "gates",
+    "铁门",
+    "城门"
    ],
    "need": [
     "set:maze_gate",
@@ -929,7 +1089,8 @@
   {
    "words": [
     "gatekeeper",
-    "gatekeeper's"
+    "gatekeeper's",
+    "守门人"
    ],
    "need": [
     "creature:gatekeeper"
@@ -938,7 +1099,9 @@
   {
    "words": [
     "walls",
-    "wall"
+    "wall",
+    "高墙",
+    "墙壁"
    ],
    "need": [
     "set:maze_gate",
@@ -951,7 +1114,8 @@
   },
   {
    "words": [
-    "statue"
+    "statue",
+    "雕像"
    ],
    "need": [
     "prop:statue_broken"
@@ -959,7 +1123,8 @@
   },
   {
    "words": [
-    "puddle"
+    "puddle",
+    "水坑"
    ],
    "need": [
     "prop:puddle"
@@ -968,7 +1133,8 @@
   {
    "words": [
     "map",
-    "maps"
+    "maps",
+    "地图"
    ],
    "need": [
     "held:map_paper",
@@ -979,7 +1145,8 @@
   },
   {
    "words": [
-    "rocking"
+    "rocking",
+    "摇椅"
    ],
    "need": [
     "verb:rock_race",
@@ -988,7 +1155,9 @@
   },
   {
    "words": [
-    "race"
+    "race",
+    "比赛",
+    "赛跑"
    ],
    "need": [
     "verb:rock_race",

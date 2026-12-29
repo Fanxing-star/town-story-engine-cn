@@ -5,7 +5,7 @@
 
 <clip_dir>/story.py defines SEGMENTS and build(index); timings.json holds word times; audio/vo.wav the voice.
 Steps: each segment -> run.py (frames in <clip>/segs/<i>/frames) -> joined into <clip>/frames (absolute numbering)
--> word captions (1-2 words, just below the middle) -> sfx.json from the segments' "sfx" effects + impacts
+-> Chinese short-clause captions (2-6 chars) or English word captions -> sfx.json from "sfx" effects + impacts
 -> audio mix (audio_tools/mix.py) -> <clip>/out.mp4.
 """
 import argparse
@@ -21,7 +21,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.dirname(HERE)
 ROOT = os.path.dirname(B)
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(B, "core"))
+sys.path.insert(0, ROOT)
 import post  # noqa: E402
+import settings  # noqa: E402
+import zh_text  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("clip")
@@ -43,6 +47,8 @@ spec.loader.exec_module(story)
 FPS = story.FPS
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
+UTF8_ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+
 # ------------------------------------------------------------------ 1. render segments
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
@@ -53,12 +59,12 @@ if not args.only_post:
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
             cmd += ["--quality", args.quality]
-        env = dict(os.environ, SEG=str(i))
-        r = subprocess.run(cmd, env=env, capture_output=True, text=True)
-        ok = "done ->" in r.stdout
+        env = dict(UTF8_ENV, SEG=str(i))
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        ok = "done ->" in (r.stdout or "")
         print("segment %d %s %s" % (i, story.SEGMENTS[i][0], "ok" if ok else "FAILED"), flush=True)
         if not ok:
-            print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
+            print((r.stdout or "")[-2000:], (r.stderr or "")[-2000:], flush=True)
         return ok
 
     with ThreadPoolExecutor(max(1, args.jobs)) as ex:
@@ -81,7 +87,8 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
         print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
     for k, s in enumerate(src[: f1 - f0]):
         pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
-    bake = json.load(open(os.path.join(clip, "segs", str(i), "bake.json")))
+    with open(os.path.join(clip, "segs", str(i), "bake.json"), encoding="utf-8") as f:
+        bake = json.load(f)
     base = f0 / FPS
     fx, bed = foley.segment(bake, base, set_name, prev_set)
     sfx += fx
@@ -98,29 +105,52 @@ else:
     for s, d in pairs:
         shutil.copyfile(s, d)
 sfx.sort(key=lambda e: e[0])
-json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
-json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
+with open(os.path.join(clip, "sfx.json"), "w", encoding="utf-8") as f:
+    json.dump(sfx, f, ensure_ascii=False)
+with open(os.path.join(clip, "amb.json"), "w", encoding="utf-8") as f:
+    json.dump(amb, f, ensure_ascii=False)
 
-# ------------------------------------------------------------------ 3. word captions (one word at a time, lowercase)
-tm = json.load(open(os.path.join(clip, "timings.json")))
+# ------------------------------------------------------------------ 3. captions (CN short-clause / EN word)
+with open(os.path.join(clip, "timings.json"), encoding="utf-8") as f:
+    tm = json.load(f)
 words, times = tm["words"], tm["times"]
 cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging keeps the source words, captions
 if os.path.exists(cp):                         # show the spoken language
-    c = json.load(open(cp, encoding="utf8"))
+    with open(cp, encoding="utf-8") as f:
+        c = json.load(f)
     words, times = c["words"], c["times"]
-caps = []
-for k, w in enumerate(words):
-    t0 = times[k][0]
-    t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    text = w.strip('".,!?;:¿¡').lower()
-    if text:
-        caps.append([t0, t1, text, "word"])
+
+sub_cfg = settings.load().get("subtitle", {})
+if zh_text.has_cjk("".join(words)) or sub_cfg.get("mode", "clause") == "clause":
+    raw_caps = zh_text.build_captions(
+        words,
+        times,
+        tm["duration"],
+        mode=sub_cfg.get("mode", "clause"),
+        max_chars=int(sub_cfg.get("max_chars", 6)),
+        min_chars=int(sub_cfg.get("min_chars", 2)),
+        keep_strong_punct=bool(sub_cfg.get("keep_strong_punct", False)),
+    )
+    caps = [[t0, t1, txt, "word"] for t0, t1, txt in raw_caps]
+else:
+    caps = []
+    for k, w in enumerate(words):
+        t0 = times[k][0]
+        t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
+        text = w.strip('".,!?;:¿¡').lower()
+        if text:
+            caps.append([t0, t1, text, "word"])
+
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode
-subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
-               check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
+subprocess.run(
+    [sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]],
+    cwd=clip,
+    check=True,
+    env=dict(UTF8_ENV, MUSIC_DB=args.music_db),
+)
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)

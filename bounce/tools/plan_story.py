@@ -54,6 +54,7 @@ import crowd  # noqa: E402
 import setinfo  # noqa: E402
 import propinfo  # noqa: E402
 import use as U  # noqa: E402
+import zh_text  # noqa: E402
 
 F = anim.F30
 FPS = 24
@@ -62,19 +63,24 @@ AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10),
 
 
 def _words(text):
-    return [w for w in text.split() if w.strip()]
+    return zh_text.tokenize(text)
 
 
 def _norm(w):
-    return re.sub(r"[^a-z0-9']", "", w.lower())
+    return zh_text.norm_token(w)
 
 
 class Plan:
     def __init__(self, clip):
         self.clip = clip
-        self.p = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
+        with open(os.path.join(clip, "plan.json"), encoding="utf-8") as f:
+            self.p = json.load(f)
         tp = os.path.join(clip, "timings.json")
-        self.tm = json.load(open(tp)) if os.path.exists(tp) else None
+        if os.path.exists(tp):
+            with open(tp, encoding="utf-8") as f:
+                self.tm = json.load(f)
+        else:
+            self.tm = None
         self._time_beats()
 
     def _time_beats(self):
@@ -809,7 +815,11 @@ def build_beat(plan, i):
             else:
                 px, py, pz = (list(pr["pos"]) + [0.0])[:3]
             nm = pr.get("name", pr["prop"])
-            said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
+            btxt = b["text"].lower()
+            said = (
+                (nm.lower() in btxt) if zh_text.has_cjk(btxt) and zh_text.has_cjk(nm)
+                else any(w and re.search(r"\b%s" % re.escape(w), btxt) for w in nm.lower().split())
+            )
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
                       yaw=pr.get("yaw", 0), scale=pr.get("scale", 1.0),
                       size=tuple(v * pr.get("scale", 1.0) for v in propinfo.size(pr["prop"])))
@@ -828,7 +838,11 @@ def build_beat(plan, i):
             continue
         # simple boxes: {"pos": [x, y, z_bottom], "size": [...], "color"}
         nm = pr.get("name")
-        said = bool(nm) and any(re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
+        btxt = b["text"].lower()
+        said = bool(nm) and (
+            (nm.lower() in btxt) if zh_text.has_cjk(btxt) and zh_text.has_cjk(nm)
+            else any(re.search(r"\b%s" % re.escape(w), btxt) for w in nm.lower().split())
+        )
         S.props.append(dict(kind="box", pos=tuple(pr["pos"]), size=tuple(pr["size"]), color=pr.get("color", "#a3a2a5"),
                             yaw=pr.get("yaw", 0), name=nm, said=said))
     # extras

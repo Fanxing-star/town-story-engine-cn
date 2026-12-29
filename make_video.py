@@ -82,10 +82,11 @@ def cmd_new(a):
         open(os.path.join(d, "story.py"), "w").write(STUB)
     pp = os.path.join(d, "plan.json")
     if text and not os.path.exists(pp):
-        # skeleton: one beat per sentence, to be staged (set, place, do) by the assistant
-        sents = re.findall(r"[^.!?]+[.!?\"]*", text)
+        # skeleton: one beat per sentence (supports Chinese and English punctuation)
+        sents = re.findall(r"[^.!?。！？]+[.!?。！？\"”']*", text)
         beats = [dict(text=s.strip(), set="baseplate", place={}, do=[]) for s in sents if s.strip()]
-        json.dump(dict(cast={}, beats=beats), open(pp, "w", encoding="utf8"), indent=2)
+        with open(pp, "w", encoding="utf-8") as f:
+            json.dump(dict(cast={}, beats=beats), f, ensure_ascii=False, indent=2)
     print("ready:", d)
     print("next: stage plan.json (sets, places, actions), then: python make_video.py voice", a.name,
           "   (or put your own recording at audio/vo_raw.mp3 first)")
