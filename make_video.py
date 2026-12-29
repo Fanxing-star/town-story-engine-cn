@@ -1,5 +1,6 @@
 """One command for a whole "In this world" Short (bounce engine). Run from the project folder.
 
+    python make_video.py webui                                  launch the Chinese Gradio WebUI
     python make_video.py generate --topic "深夜便利店守则" [--style 规则怪谈] [--target 45]
     python make_video.py new <name> --script my_script.txt      start a video from YOUR script (or --text "...")
     python make_video.py new <name>                             empty folder; write script.txt yourself / with the skill
@@ -258,7 +259,7 @@ def cmd_cast():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["generate", "new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
+    ap.add_argument("cmd", choices=["generate", "new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo", "webui"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--topic", help="generate: Chinese story topic")
     ap.add_argument("--style", default="规则怪谈", help="generate: story style")
@@ -274,6 +275,9 @@ def main():
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
+    if a.cmd == "webui":
+        env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+        return subprocess.run([sys.executable, os.path.join(ROOT, "webui.py")], env=env).returncode
     if a.cmd == "generate":
         return cmd_generate(a)
     if a.jobs is None:
