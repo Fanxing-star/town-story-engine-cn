@@ -1,0 +1,14 @@
+# Installed for you by:  python setup_check.py --fix
+numpy
+scipy
+pillow
+opencv-python-headless
+soundfile
+pocketsphinx
+edge-tts
+
+# Town Story Engine CN additions
+openai>=1.30.0
+python-dotenv>=1.0.0
+jieba>=0.42.1
+gradio>=4.40.0
