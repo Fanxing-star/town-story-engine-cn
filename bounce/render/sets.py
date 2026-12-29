@@ -1222,7 +1222,8 @@ def _sign(p, fps):
     root = bpy.data.objects.new("sign", None)
     bpy.context.scene.collection.objects.link(root)
     txt = str(p["text"])
-    w = max(2.0, 0.85 * len(txt) * sz + 1.0)
+    vis = sum(1.45 if ord(c) > 127 else 0.85 for c in txt)
+    w = max(2.0, vis * sz + 1.0)
     pan = box("sign_panel", (0, 0, 0), (w, 0.25, 1.7 * sz), emit_mat("sign_panel", "#111827", 1.0), bevel=0.35)
     pan.parent = root
     rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),

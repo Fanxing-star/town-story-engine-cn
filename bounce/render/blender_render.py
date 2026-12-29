@@ -48,7 +48,8 @@ if QUALITY == "auto":
     QUALITY = "final" if (RES[0] >= 1080 or SAMPLES >= 32) else "preview"
 FACES = os.path.join(ROOT, "assets", "generated", "faces")
 
-data = json.load(open(bake_path))
+with open(bake_path, encoding="utf-8") as _f:
+    data = json.load(_f)
 frames = data["frames"]
 # per-joint euler order (limbs "XZY" = Roblox CFrame.Angles(raise, twist, swing)); old bakes: all "XYZ"
 JOINT_ORDER = data.get("joint_order", {})

@@ -61,9 +61,13 @@ def grade(rgb, p):
 
 def _one(job):
     src, dst, preset = job
-    im = cv2.imread(src, cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32) / 255
+    im = cv2.imdecode(np.fromfile(src, dtype=np.uint8), cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32) / 255
     out = grade(im, PRESETS[preset])
-    cv2.imwrite(dst, (out[..., ::-1] * 255 + 0.5).astype(np.uint8))
+    ext = os.path.splitext(dst)[1] or ".png"
+    ok, buf = cv2.imencode(ext, (out[..., ::-1] * 255 + 0.5).astype(np.uint8))
+    if not ok:
+        raise RuntimeError(f"failed to encode graded image: {dst}")
+    buf.tofile(dst)
 
 
 def grade_files(pairs, preset="vivid", jobs=None):

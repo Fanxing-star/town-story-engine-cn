@@ -75,8 +75,20 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
     cu.extrude = extrude
     cu.align_x = align
     cu.align_y = "CENTER"
-    for path in (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
-                 S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf")):
+    font_paths = []
+    if any(ord(c) > 127 for c in str(body)):
+        try:
+            core_dir = S.os.path.join(S.ROOT, "bounce", "core")
+            if core_dir not in S.sys.path:
+                S.sys.path.insert(0, core_dir)
+            import fonts as _cjk_fonts
+            cjk_path, _ = _cjk_fonts.find_cjk_font(for_blender=True, verify=True)
+            font_paths.append(cjk_path)
+        except Exception as exc:
+            print("warning: CJK 3D font unavailable:", exc)
+    font_paths.extend((r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
+                       S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf")))
+    for path in font_paths:
         try:
             cu.font = bpy.data.fonts.load(path, check_existing=True)
             break

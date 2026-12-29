@@ -762,5 +762,5 @@ def _hide_blocking_extras(scene, frames, near=5.5, far=10.0):
 
 def save(data, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(data, f)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)

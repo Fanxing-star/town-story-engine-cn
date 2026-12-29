@@ -88,10 +88,11 @@ def main():
         cmd += ["--quality", args.quality]
     if args.look:
         cmd += ["--look", args.look]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if "RENDERED" not in r.stdout:
-        print(r.stdout[-4000:])
-        print(r.stderr[-4000:])
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    if "RENDERED" not in (r.stdout or ""):
+        print((r.stdout or "")[-4000:])
+        print((r.stderr or "")[-4000:])
         sys.exit("render failed")
     import post
     post.captions(fdir, data)

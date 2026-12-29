@@ -16,13 +16,48 @@ import glob
 import math
 import os
 import subprocess
+import sys
 
-import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+try:
+    import cv2
+except ImportError:
+    cv2 = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_CORE_DIR = os.path.join(ROOT, "bounce", "core")
+if _CORE_DIR not in sys.path:
+    sys.path.insert(0, _CORE_DIR)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+import fonts as _cjk_fonts  # noqa: E402
+import settings  # noqa: E402
+import zh_text  # noqa: E402
+
 WINF = os.environ.get("WINDIR", r"C:\Windows") + r"\Fonts"
+
+
+def _cv_imread(path):
+    """Read image supporting non-ASCII/Chinese paths on Windows."""
+    if cv2 is not None:
+        buf = np.fromfile(path, dtype=np.uint8)
+        im = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+        if im is not None:
+            return im
+    return np.array(Image.open(path).convert("RGB"))[..., ::-1]
+
+
+def _cv_imwrite(path, img, params=None):
+    """Write image supporting non-ASCII/Chinese paths on Windows."""
+    if cv2 is not None:
+        ext = os.path.splitext(path)[1] or ".jpg"
+        ok, buf = cv2.imencode(ext, img, params or [])
+        if ok:
+            buf.tofile(path)
+            return
+    Image.fromarray(img[..., ::-1]).save(path, quality=85)
 TITLE_FONTS = [(os.path.join(WINF, "SegUIVar.ttf"), "Semibold Display"), (os.path.join(WINF, "seguisb.ttf"), None),
                (os.path.join(ROOT, "assets", "fonts", "Montserrat-800.ttf"), None)]
 VOICE_FONTS = [(os.path.join(WINF, "arialbd.ttf"), None)] + TITLE_FONTS
@@ -54,11 +89,22 @@ def _setvar(f, var):
         f.set_variation_by_name(var)
 
 
-def _font(style, cap_px):
-    """Font whose capital H is cap_px tall."""
-    key = (style, cap_px)
+def _font(style, cap_px, text=""):
+    """Font whose visual height matches cap_px (auto-switches to system CJK font for Chinese text)."""
+    is_cjk = zh_text.has_cjk(text)
+    key = (style, cap_px, is_cjk)
     if key in _font_cache:
         return _font_cache[key]
+    if is_cjk:
+        pref = settings.load().get("subtitle", {}).get("font") or ""
+        path, idx = _cjk_fonts.find_cjk_font(preferred=pref or None, for_blender=False, verify=True)
+        probe = ImageFont.truetype(path, 100, index=idx)
+        b = probe.getbbox("汉")
+        glyph_h = max(1, b[3] - b[1])
+        size = max(10, int(round(100 * (cap_px * 1.05) / glyph_h)))
+        f = ImageFont.truetype(path, size, index=idx)
+        _font_cache[key] = f
+        return f
     for path, var in STYLES[style]["fonts"]:
         if not os.path.exists(path):
             continue
@@ -88,16 +134,43 @@ def _advances(font, text, track_px):
 def _wrap(font, text, track_px, max_w):
     lines = []
     for para in text.split("\n"):
-        words, cur = para.split(" "), ""
-        for w in words:
-            t = (cur + " " + w).strip()
-            if cur and _advances(font, t, track_px)[1] > max_w:
-                lines.append(cur)
-                cur = w
+        if not zh_text.has_cjk(para):
+            words, cur = para.split(" "), ""
+            for w in words:
+                t = (cur + " " + w).strip()
+                if cur and _advances(font, t, track_px)[1] > max_w:
+                    lines.append(cur)
+                    cur = w
+                else:
+                    cur = t
+            lines.append(cur)
+            continue
+
+        # CJK-aware wrapping: break CJK char-by-char while keeping ASCII words intact
+        # and avoiding punctuation at the start of a wrapped line.
+        cur = ""
+        i = 0
+        n = len(para)
+        while i < n:
+            ch = para[i]
+            if ch.isascii() and (ch.isalnum() or ch in "'-"):
+                j = i + 1
+                while j < n and para[j].isascii() and (para[j].isalnum() or para[j] in "'-"):
+                    j += 1
+                unit = para[i:j]
+                i = j
             else:
-                cur = t
-        lines.append(cur)
-    return lines
+                unit = ch
+                i += 1
+            cand = cur + unit
+            if cur and _advances(font, cand, track_px)[1] > max_w and unit not in zh_text.LEADING_NO_BREAK:
+                lines.append(cur.rstrip())
+                cur = unit.lstrip()
+            else:
+                cur = cand
+        if cur:
+            lines.append(cur.rstrip())
+    return lines or [""]
 
 
 def _layout(img, text, style, baseline_px=None, scale=1.0):
@@ -105,7 +178,7 @@ def _layout(img, text, style, baseline_px=None, scale=1.0):
     W, H = img.size
     st = STYLES[style]
     cap = st["cap"] * W * scale
-    font = _font(style, round(cap * 4) / 4)
+    font = _font(style, round(cap * 4) / 4, text=text)
     track = st["track"] * font.size
     sw = max(1, int(round(st["stroke"] * W * scale)))
     lines = _wrap(font, text, track, st["wrap"] * W)
@@ -207,17 +280,21 @@ def sheet(fdir, out, fps, per=None, cols=6, w=180):
         chunk = files[s:s + per]
         tiles = []
         for f in chunk:
-            im = cv2.imread(f)
+            im = _cv_imread(f)
             h = int(im.shape[0] * w / im.shape[1])
-            im = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA)
+            im = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA) if cv2 is not None else np.array(
+                Image.fromarray(im[..., ::-1]).resize((w, h))
+            )[..., ::-1]
             n = int(os.path.basename(f)[:-4])
             bar = np.zeros((14, w, 3), np.uint8)
-            cv2.putText(bar, "%d %.2fs" % (n, (n - 1) / fps), (2, 11), cv2.FONT_HERSHEY_PLAIN, 0.8, (80, 255, 255), 1)
+            if cv2 is not None:
+                cv2.putText(bar, "%d %.2fs" % (n, (n - 1) / fps), (2, 11), cv2.FONT_HERSHEY_PLAIN, 0.8, (80, 255, 255), 1)
             tiles.append(np.vstack([bar, im]))
         while len(tiles) % cols:
             tiles.append(np.zeros_like(tiles[0]))
         rows = [np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)]
-        cv2.imwrite(os.path.join(out, "sheet_%02d.jpg" % (s // per + 1)), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
+        _cv_imwrite(os.path.join(out, "sheet_%02d.jpg" % (s // per + 1)), np.vstack(rows),
+                    [cv2.IMWRITE_JPEG_QUALITY, 85] if cv2 is not None else None)
 
 
 def encode(fdir, mp4, fps):
