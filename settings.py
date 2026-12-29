@@ -46,8 +46,21 @@ DEFAULTS = {
         "timeout": 120,
         "max_retries": 3,
     },
-    "voice": {"provider": "edge", "speed": 1.1,
-              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
+    "voice": {
+        "provider": "edge",
+        "speed": 1.1,
+        "volume": "+0%",
+        "edge_voice": "zh-CN-YunxiNeural",
+        "kokoro_voice": "am_puck",
+        "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ",
+    },
+    "subtitle": {
+        "mode": "clause",
+        "max_chars": 6,
+        "min_chars": 2,
+        "font": "",
+        "keep_strong_punct": False,
+    },
     "blender": "",
     "render_jobs": 3,
 }

@@ -10,9 +10,17 @@
   "voice": {
     "provider": "edge",
     "speed": 1.1,
-    "edge_voice": "en-US-AndrewNeural",
+    "volume": "+0%",
+    "edge_voice": "zh-CN-YunxiNeural",
     "kokoro_voice": "am_puck",
     "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "subtitle": {
+    "mode": "clause",
+    "max_chars": 6,
+    "min_chars": 2,
+    "font": "",
+    "keep_strong_punct": false
   },
   "blender": "",
   "render_jobs": 3
