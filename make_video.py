@@ -1,5 +1,6 @@
 """One command for a whole "In this world" Short (bounce engine). Run from the project folder.
 
+    python make_video.py generate --topic "深夜便利店守则" [--style 规则怪谈] [--target 45]
     python make_video.py new <name> --script my_script.txt      start a video from YOUR script (or --text "...")
     python make_video.py new <name>                             empty folder; write script.txt yourself / with the skill
     python make_video.py voice <name> [--target 89]             makes the narration from script.txt (free voice by
@@ -45,6 +46,29 @@ FPS, SEGMENTS, frames_of, build = plan_story.load(os.path.dirname(os.path.abspat
 
 def clip_dir(name):
     return os.path.join(CLIPS, name)
+
+
+def cmd_generate(a):
+    """Generate script.txt + plan.json via OpenAI-compatible API (delegates to generate_story.py)."""
+    cmd = [sys.executable, os.path.join(ROOT, "generate_story.py")]
+    if a.topic:
+        cmd += ["--topic", a.topic]
+    if a.script:
+        cmd += ["--script", a.script]
+    if a.text:
+        cmd += ["--text", a.text]
+    if a.style:
+        cmd += ["--style", a.style]
+    if a.target:
+        cmd += ["--duration", str(a.target)]
+    if a.name:
+        cmd += ["--name", a.name]
+    if a.provider:
+        cmd += ["--provider", a.provider]
+    if a.model:
+        cmd += ["--model", a.model]
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    subprocess.run(cmd, check=True, env=env)
 
 
 def cmd_new(a):
@@ -231,8 +255,12 @@ def cmd_cast():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
+    ap.add_argument("cmd", choices=["generate", "new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
     ap.add_argument("name", nargs="?")
+    ap.add_argument("--topic", help="generate: Chinese story topic")
+    ap.add_argument("--style", default="规则怪谈", help="generate: story style")
+    ap.add_argument("--provider", choices=["deepseek", "qwen", "glm", "custom"], help="generate: LLM preset provider")
+    ap.add_argument("--model", help="generate: override LLM model name")
     ap.add_argument("--script")
     ap.add_argument("--text")
     ap.add_argument("--target", type=float, default=89.0)
@@ -242,6 +270,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
+    if a.cmd == "generate":
+        return cmd_generate(a)
     if a.jobs is None:
         sys.path.insert(0, ROOT)
         import settings
